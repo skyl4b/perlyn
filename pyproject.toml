@@ -15,7 +15,7 @@ classifiers = [
   "Operating System :: OS Independent",
   "Topic :: Software Development :: Libraries",
 ]
-dependencies = ["numpy >=2.3.3,<3"]
+dependencies = ["numpy <2"]
 description = "Perlyn: a Perlin noise generator package"
 keywords = ["perlyn", "perlin", "numpy"]
 license = { file = "LICENSE" }
@@ -52,8 +52,8 @@ platforms = ["linux-64"]
 perlyn = { editable = true, path = "." }
 
 [tool.pixi.dependencies]
-numpy = ">=2.3.3,<3"
-python = ">=3.13.7,<3.14"
+numpy = "<2"
+python = ">=3.10,<3.14"
 
 [tool.pixi.feature.plot.dependencies]
 matplotlib = ">=3.10.6,<4"

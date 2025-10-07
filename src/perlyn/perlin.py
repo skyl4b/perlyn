@@ -91,10 +91,10 @@ def generate_perlin_noise(
     """
     shape: npt.NDArray[np.int64] = np.array([int(s) for s in shape])
     resolution: npt.NDArray[np.int64] = np.array([int(r) for r in resolution])
-    tileable: npt.NDArray[np.bool] = (
+    tileable: npt.NDArray[np.bool_] = (
         np.array(tileable)
         if tileable is not None
-        else np.zeros(shape.size, dtype=np.bool)
+        else np.zeros(shape.size, dtype=np.bool_)
     )
     rng = check_random_state(seed)
 
@@ -299,35 +299,3 @@ def generate_fractal_noise(
         amplitude *= persistence
 
     return noise
-
-
-def perlin_fbm(
-    shape: Sequence[int],
-    resolution: Sequence[int],
-    octaves: int = 5,
-    persistence: float = 0.5,
-    lacunarity: float = 2.0,
-    seed: Rng = 0,
-    tileable: Sequence[bool] | None = None,
-) -> np.ndarray:
-    """Fractal Brownian Motion via octave summation of your Perlin."""
-    rng = check_random_state(seed)
-    total = np.zeros(shape, dtype=np.float64)
-    amp = 1.0
-    freq_res = np.array(resolution, dtype=int)
-    amp_sum = 0.0
-    for _ in range(octaves):
-        # Ensure shape remains multiple of freq_res:
-        if np.any(np.array(shape) % freq_res != 0):
-            # Bring freq_res down so it's a divisor of shape
-            freq_res = np.maximum(1, np.gcd(freq_res, np.array(shape)))
-        total += amp * generate_perlin_noise(
-            shape=shape,
-            resolution=freq_res,
-            seed=rng,
-            tileable=tileable,
-        )
-        amp_sum += amp
-        amp *= persistence
-        freq_res = np.maximum(1, (freq_res * lacunarity).astype(int))
-    return total / max(amp_sum, 1e-12)
