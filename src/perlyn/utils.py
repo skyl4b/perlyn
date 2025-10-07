@@ -5,11 +5,11 @@ from typing import TYPE_CHECKING
 import numpy as np
 
 if TYPE_CHECKING:
-    from typing import Any
+    from typing import Any, TypeAlias
 
     import numpy.typing as npt
 
-type Rng = int | np.integer | np.random.Generator | None
+Rng: TypeAlias = int | np.integer | np.random.Generator | None
 
 
 def default_interpolant(t: npt.NDArray[np.float64]) -> npt.NDArray[np.float64]:

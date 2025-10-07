@@ -2025,13 +2025,13 @@ packages:
 - pypi: ./
   name: perlyn
   version: 1.0.0
-  sha256: a06b4648c525028f1ebee60a113558720255ce4cbbe4a37a74e7410a47def243
+  sha256: 9d45aace20443892f2bb3a001ccaa6501668d7cc02e2cb9c5c879f59ce45a44b
   requires_dist:
   - numpy>=2.3.3,<3
   - pytest>=8.4.2,<9 ; extra == 'dev'
   - hatch>=1.14,<2 ; extra == 'dev'
   - matplotlib>=3.10.6,<4 ; extra == 'plot'
-  requires_python: '>=3.13'
+  requires_python: '>=3.10'
   editable: true
 - conda: https://conda.anaconda.org/conda-forge/noarch/pexpect-4.9.0-pyhd8ed1ab_1.conda
   sha256: 202af1de83b585d36445dc1fda94266697341994d1a3328fabde4989e1b3d07a
