@@ -108,3 +108,6 @@ venv.bak/
 
 # Emacs backup files
 *~
+# pixi environments
+.pixi/*
+!.pixi/config.toml
